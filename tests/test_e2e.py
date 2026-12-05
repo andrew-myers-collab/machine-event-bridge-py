@@ -148,7 +148,8 @@ class E2ETests(Base):
         t.join(10)
         self.assertFalse(t.is_alive())
         self.assertTrue(intake.accepted())
-        self.assertTrue(logs[0].startswith("bridge started: 1 devices"))
+        # A poller thread can log an event before the start line.
+        self.assertTrue(any(x.startswith("bridge started: 1 devices") for x in logs))
         self.assertTrue(logs[-1].startswith("bridge stopped: events "))
 
 
