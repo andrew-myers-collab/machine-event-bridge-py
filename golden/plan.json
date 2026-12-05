@@ -1,0 +1,18 @@
+{"source": "cases asserted in the tests of the original (points_test.go)",
+ "cases": [
+  {"name": "gap 8 merges",
+   "points": [{"name": "b", "table": "holding", "address": 9, "type": "uint16"},
+              {"name": "a", "table": "holding", "address": 0, "type": "uint16"}],
+   "want": [{"table": "holding", "start": 0, "qty": 10, "points": ["a", "b"]}]},
+  {"name": "32-bit point uses 2 registers",
+   "points": [{"name": "c", "table": "input", "address": 4, "type": "float32"}],
+   "want": [{"table": "input", "start": 4, "qty": 2, "points": ["c"]}]},
+  {"name": "gap 9 splits and tables never merge",
+   "points": [{"name": "a", "table": "coil", "address": 0, "type": "bool"},
+              {"name": "b", "table": "coil", "address": 10, "type": "bool"},
+              {"name": "c", "table": "holding", "address": 0, "type": "uint16"}],
+   "want": [{"table": "coil", "start": 0, "qty": 1, "points": ["a"]},
+            {"table": "coil", "start": 10, "qty": 1, "points": ["b"]},
+            {"table": "holding", "start": 0, "qty": 1, "points": ["c"]}]}
+ ]
+}

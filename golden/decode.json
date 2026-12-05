@@ -1,0 +1,14 @@
+{"source": "literal values asserted in the tests of the original (points_test.go)",
+ "decode": [
+  {"type": "int16", "word_order": "big", "scale": 1, "raw": [65526], "want": -10},
+  {"type": "uint16", "word_order": "big", "scale": 1, "raw": [65526], "want": 65526},
+  {"type": "uint32", "word_order": "big", "scale": 1, "raw": [1, 2], "want": 65538},
+  {"type": "uint32", "word_order": "little", "scale": 1, "raw": [1, 2], "want": 131073},
+  {"type": "int32", "word_order": "big", "scale": 1, "raw": [65535, 65534], "want": -2},
+  {"type": "float32", "word_order": "big", "scale": 1, "raw": [16320, 0], "want": 1.5},
+  {"type": "float32", "word_order": "little", "scale": 1, "raw": [0, 16320], "want": 1.5},
+  {"type": "int16", "word_order": "big", "scale": 0.1, "raw": [221], "want": 22.1},
+  {"type": "int16", "word_order": "big", "scale": 0.1, "raw": [65526], "want": -1}
+ ],
+ "deadband_slow_drift": {"deadband": 0.5, "start": 20.0, "values": [20.25, 20.5, 20.75, 21.0], "fired": 2, "last": 21.0}
+}

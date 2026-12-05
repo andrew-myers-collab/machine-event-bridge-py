@@ -1,0 +1,11 @@
+{"source": "config tests of the original (config_test.go) and the demo config",
+ "demo_config": "samples/demo_config.json",
+ "demo_check_output": "config OK",
+ "template": "{\"intake_url\": \"http://127.0.0.1:8080/events\", \"dead_letter_file\": \"dead.jsonl\", \"devices\": [{\"name\": \"DEMO-PRESS-01\", \"address\": \"127.0.0.1:5020\", \"unit_id\": 1, \"points\": [{\"name\": \"p\", \"table\": \"%TABLE%\", \"address\": 0, \"type\": \"uint16\"}]}]%EXTRA%}",
+ "cases": [
+  {"table": "holding", "extra": "", "error": null},
+  {"table": "holding", "extra": ", \"poll_intervall\": \"1s\"", "error": "poll_intervall"},
+  {"table": "register", "extra": "", "error": "table"},
+  {"table": "coil", "extra": "", "error": "needs type bool"}
+ ]
+}

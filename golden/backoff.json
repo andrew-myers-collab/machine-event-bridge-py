@@ -1,0 +1,11 @@
+{"source": "table asserted in the tests of the original (post_test.go). base 200ms, limit 10s, times in ns",
+ "base_ns": 200000000, "limit_ns": 10000000000,
+ "cases": [
+  {"attempt": 1, "r": 0, "want_ns": 100000000},
+  {"attempt": 1, "r": 0.5, "want_ns": 150000000},
+  {"attempt": 2, "r": 0.25, "want_ns": 250000000},
+  {"attempt": 3, "r": 0.5, "want_ns": 600000000},
+  {"attempt": 10, "r": 0, "want_ns": 5000000000},
+  {"attempt": 60, "r": 0.5, "want_ns": 7500000000}
+ ]
+}
