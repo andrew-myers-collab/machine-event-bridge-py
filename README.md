@@ -1,5 +1,7 @@
 # machine-event-bridge-py
 
+[![ci](https://github.com/andrew-myers-collab/machine-event-bridge-py/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/machine-event-bridge-py/actions/workflows/ci.yml)
+
 ## Problem
 
 Many machines show their state only as Modbus TCP registers. Downstream systems want events such as "count changed" or "machine went offline", not raw polls. This bridge polls Modbus TCP registers with a read-only client written on the Python standard library. It turns value changes into JSON events and posts them to an HTTP intake. Failed deliveries retry with backoff and then go to a dead-letter file that you can replay. This project is a Python port of `machine-event-bridge` (Go). It keeps the same rules, rule codes, rounding, event format and exit codes, so a reader can compare the two implementations.
